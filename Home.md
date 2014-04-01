@@ -1,3 +1,5 @@
+<br/>
+
 ![Hipster](https://github.com/pablormier/hipster/raw/development/src/main/doclava/custom/assets/hipster-template/assets/images/header-logo.png)
 
 A powerful, easy to use heuristic search library implemented in pure java.
