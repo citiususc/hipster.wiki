@@ -33,4 +33,4 @@ Alternatively, you can download the latest jar library here:
 
 ### Basic usage
 
-Hipster comes with different problem examples that illustrate how Hipster can be used to define a search problem. These problems are the Maze problem, the Eight Puzzle problem and the N-Queens problem.
+Hipster comes with different problem examples that illustrate how Hipster can be used to define a search problem. These problems are a basic Shortest Path Graph search problem, the Maze problem, the Eight Puzzle problem and the N-Queens problem.
