@@ -6,5 +6,14 @@ Let's start to build a simple directed weighted graph in Hipster to illustrate h
 
 We can build this graph with Hipster using HipsterGraph. HipsterGraph provides a way to build simple graphs for search problems. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example JGraphT or JUNG are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
 
-
+```java
+DirectedHipsterGraph<String,Double> graph = HashBasedDirectedHipsterGraph.create();
+graph.from("A").to("B").withEdge(4.0d);
+graph.from("A").to("C").withEdge(2.0d);
+graph.from("B").to("C").withEdge(5.0d);
+graph.from("B").to("D").withEdge(10.0d);
+graph.from("C").to("E").withEdge(3.0d);
+graph.from("D").to("F").withEdge(11.0d);
+graph.from("E").to("D").withEdge(4.0d);
+```
 
