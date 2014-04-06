@@ -4,7 +4,7 @@ Let's start to build a simple directed weighted graph in Hipster to illustrate h
 
 ![Shortest Path Graph Example](http://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shortest_path_with_direct_weights.svg/512px-Shortest_path_with_direct_weights.svg.png)
 
-We can build this graph with Hipster using HipsterGraph. HipsterGraph provides a way to build simple graphs for search problems. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example JGraphT or JUNG are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
+We can build this graph with Hipster using HipsterGraph. HipsterGraph provides a way to build simple graphs for search problems. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example [JGraphT](http://goo.gl/ynAZVS) or [JUNG](http://goo.gl/NOmCdB) are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
 
 ```java
 DirectedHipsterGraph<String,Double> graph = HashBasedDirectedHipsterGraph.create();
