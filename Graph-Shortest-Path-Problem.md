@@ -1,3 +1,10 @@
-Graph Shortest Path Problem Example
+The easiest way to understand the basic concepts is working with graphs. A graph is a structure studied in Graph Theory which consists of basically a set of vertex and edges connecting them. Graphs are widely used in lot of fields to model problems. Note that although is very easy to work with graphs in Hipster, Hipster does not force you to define or adapt your search problem in terms of graphs. Instead, it uses some general functions to operate with the concepts of your problem. You can read more in "Hipster model".
 
-***
+Let's start to build a simple directed weighted graph in Hipster to illustrate how to search the shortest path between two vertices. A [directed weighted graph](http://en.wikipedia.org/wiki/Directed_graph) is a graph whose edges have a direction and a weight associated with them. Consider the following example from [Wikipedia](http://en.wikipedia.org/wiki/Shortest_path_problem):
+
+![Shortest Path Graph Example](http://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shortest_path_with_direct_weights.svg/512px-Shortest_path_with_direct_weights.svg.png)
+
+We can build this graph with Hipster using HipsterGraph. HipsterGraph provides a way to build simple graphs for search problems. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example JGraphT or JUNG are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
+
+
+
