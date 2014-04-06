@@ -17,3 +17,9 @@ graph.from("D").to("F").withEdge(11.0d);
 graph.from("E").to("D").withEdge(4.0d);
 ```
 
+Once created, we can use this graph to define our search problem in terms of actions and states. To do this, we have to define the components of the search problem, which are:
+* TransitionFunction: it says how can we navigate from state to states. Our states in this case are the
+  vertices of the graph, and the edges are the actions that can be applied to each state.
+* ActionFunction:
+* CostFunction: evaluates the cost of applying an action to a state to go to a new state. For example, the
+  cost of going from A to B is 4.0.
