@@ -18,18 +18,18 @@ graph.from("E").to("D").withEdge(4.0d);
 ```
 
 Once created, we can use this graph to define our search problem in terms of actions and states. To do this, we have to define the components of the search problem, which are:
-* TransitionFunction: it says how can we navigate from state to states. Our states in this case are the
-  vertices of the graph, and the edges are the actions that can be applied to each state.
-* ActionFunction: provides a way to compute the actions that can be applied to a state to navigate to a different state. For example, there are two edges (actions) from A: one leads to vertex B and the other one to vertex C.
-* CostFunction: evaluates the cost of applying an action to a state to go to a new state. For example, the
-  cost of going from A to B is 4.0.
+* `TransitionFunction<A,S>`: it says how can we navigate from state to state (S) using actions (A). Our states in this case are the vertices of the graph, and the edges are the actions that can be applied to each state.
+* `ActionFunction<A,S>`: provides a way to compute the actions that can be applied to a state to navigate to a different state. For example, there are two edges (actions) from A: one leads to vertex B and the other one to vertex C.
+* `CostFunction<A,S>`: evaluates the cost of applying an action to a state to go to a new state. For example, the cost of going from A to B is 4.0.
 
 These are the main components we need to define in order to find any shortest path in our example graph. 
 Each component can be implemented by extending each interface. Note that actions and states are generic. In this example, we are considering that states are Strings and actions are edges of the graph with a value. 
 
 ```java
 TransitionFunction<String,Edge> tf = new TransitionFunction<String,Edge>() {
-
+    @override String apply(Edge action, String state){
+        return graph.getTarget(action)
+    }
 }
 ```
 
