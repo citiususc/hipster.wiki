@@ -42,15 +42,14 @@ Once created, we can use this graph to define our search problem in terms of act
 * `CostFunction<A,S>`: evaluates the cost of applying an action to a state to go to a new state. For example, the cost of going from A to B is 4.0.
 
 These are the main components we need to define in order to find any shortest path in our example graph. 
-Each component can be implemented by extending each interface. Note that actions and states are generic. In this example, we are considering that states are Strings and actions are edges of the graph with a value. 
+Each component can be implemented by extending each interface. Note that actions and states are generic. In this example, we are considering that states are Strings and actions are the edges of the graph, in this case WeightedEdges which hold a double value.
 
 ```java
-TransitionFunction<String,Edge> tf = new TransitionFunction<String,Edge>() {
-    @override String apply(Edge action, String state){
-        return graph.getTarget(action)
+ActionStateTransitionFunction<String,WeightedEdge> tf = new ActionStateTransitionFunction<String,WeightedEdge>() {
+    @override String apply(WeightedEdge action, String state){
+        return graph.vertexConnectedTo(state, action);
     }
 }
 ```
 
 As you've seen, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Hipster uses different types of **Nodes** to handle the different paths during the search. Conceptually, nodes are the structure that captures the information of the path by decorating the states with additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
-
