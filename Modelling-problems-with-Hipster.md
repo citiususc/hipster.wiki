@@ -23,17 +23,17 @@ Let's build a simple directed weighted graph in Hipster to illustrate how to sea
 
 Suppose the goal is to find the shortest path between A and F. As you can see, there are different paths to reach F, namely: 1) A->B->D->F, 2) A->C->E->D->F and 3) A->B->C->E->D-F. Each path has a different cost. For example, the cost of the first path is `4 + 10 + 11 = 25`, the second path `2 + 3 + 4 + 11 = 20` and the third path `4 + 5 + 3 + 4 + 11 = 27`. Thus, the shortest path is the second one with a cost of 20.
 
-Let's see how to solve this problem  with Hipster. Hipster provides a way to build simple graphs through the `GraphBuilder` class. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example [JGraphT](http://goo.gl/ynAZVS) or [JUNG](http://goo.gl/NOmCdB) are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
+Let's see how to solve this problem  with Hipster. Hipster provides a way to build simple graphs through the `HipsterGraphBuilder` class. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example [JGraphT](http://goo.gl/ynAZVS) or [JUNG](http://goo.gl/NOmCdB) are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
 
 ```java
-HashBasedHipsterDirectedGraph<String,Double> graph = HashBasedHipsterDirectedGraph.create();
-graph.from("A").to("B").withEdge(4.0d);
-graph.from("A").to("C").withEdge(2.0d);
-graph.from("B").to("C").withEdge(5.0d);
-graph.from("B").to("D").withEdge(10.0d);
-graph.from("C").to("E").withEdge(3.0d);
-graph.from("D").to("F").withEdge(11.0d);
-graph.from("E").to("D").withEdge(4.0d);
+HashBasedDirectedGraph<String,WeightedEdge> graph = HipsterGraphBuilder.newHashBasedDirectedGraph();
+graph.from("A").to("B").withEdge(WeightedEdge.create(4.0d));
+graph.from("A").to("C").withEdge(WeightedEdge.create(2.0d));
+graph.from("B").to("C").withEdge(WeightedEdge.create(5.0d));
+graph.from("B").to("D").withEdge(WeightedEdge.create(10.0d));
+graph.from("C").to("E").withEdge(WeightedEdge.create(3.0d));
+graph.from("D").to("F").withEdge(WeightedEdge.create(11.0d));
+graph.from("E").to("D").withEdge(WeightedEdge.create(4.0d));
 ```
 
 Once created, we can use this graph to define our search problem in terms of actions and states. To do this, we have to define the components of the search problem, which are:
@@ -53,5 +53,4 @@ TransitionFunction<String,Edge> tf = new TransitionFunction<String,Edge>() {
 ```
 
 As you've seen, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Hipster uses different types of **Nodes** to handle the different paths during the search. Conceptually, nodes are the structure that captures the information of the path by decorating the states with additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
-
 
