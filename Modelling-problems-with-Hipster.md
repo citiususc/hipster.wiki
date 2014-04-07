@@ -78,13 +78,14 @@ CostFunction<WeightedEdge,String,Double> cf = new CostFunction<WeightedEdge,Stri
 That's it. Now, we can create a Hipster Problem with these elements and apply an algorithm to find the shortest path:
 
 ```java
-InformedSearchProblem<> p = Problem.create()
+InformedSearchProblem<WeightedEdge,String> p = Problem.create()
                               .withActions(WeightedEdge.class)
                               .withStates(String.class)
                               .setActionFunction(af)
                               .setTransitionFunction(tf)
                               .setCostFunction(cf)
                               .build();
+Hipster.createDijkstra(p).search();
 ```
 
 As you've seen, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Hipster uses different types of **Nodes** to handle the different paths during the search. Conceptually, nodes are the structure that captures the information of the path by decorating the states with additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
