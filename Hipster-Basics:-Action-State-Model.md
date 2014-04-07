@@ -2,6 +2,8 @@ Generally, there are different ways of modelling and solve problems automaticall
 
 [SUDOKU EXAMPLE WITH TRANSITIONS]
 
+Next, we describe these components in detail and how can be implemented with Hipster.
+
 ### Actions, States and Nodes
 
 Hipster provides the necessary "pieces" and algorithms to solve this kind of problems by searching over a set of discrete states. As we've seen, we have a initial state, a goal state, a set of actions that we can apply in each state, transitions between states that "move" the search applying actions to states to "transit" towards new states. 
