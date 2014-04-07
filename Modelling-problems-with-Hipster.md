@@ -45,12 +45,39 @@ Once created, we can use this graph to define our search problem in terms of act
 These are the main components we need to define in order to find any shortest path in our example graph. 
 Each component can be implemented by extending each interface. Note that actions and states are generic. In this example, we are considering that states are Strings and actions are the edges of the graph, in this case WeightedEdges which hold a double value.
 
+The `ActionStateTransitionFunction` implementation would look like this:
+
 ```java
-ActionStateTransitionFunction<String,WeightedEdge> tf = new ActionStateTransitionFunction<String,WeightedEdge>() {
+ActionStateTransitionFunction<WeightedEdge,String,> tf = new ActionStateTransitionFunction<WeightedEdge,String,>() {
     @override String apply(WeightedEdge action, String state){
         return graph.vertexConnectedTo(state, action);
     }
 }
+```
+
+Now, we define the `ActionFunction` that lists all the possible actions for a given state. In this case, listing all the edges connected to a vertex:
+
+```java
+ActionFunction<WeightedEdge,String> af = new ActionFunction<WeightedEdge,String>() {
+    @override Set<WeightedEdge> actionsFor(String state){
+        return graph.outgoingEdgesFrom(state);
+    }
+}
+```
+
+Finally, since we are using WeightedEdges with the cost, the `CostFunction` is trivial:
+```java
+CostFunction<WeightedEdge,String,Double> cf = new CostFunction<WeightedEdge,String,Double>() {
+    @override Double evaluate(ActionState<WeightedEdge,String> actionState){
+        return actionState.getAction().getValue();
+    }
+}
+```
+
+That's it. Now, we can create a Hipster Problem with these elements and apply an algorithm to find the shortest path:
+
+```java
+
 ```
 
 As you've seen, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Hipster uses different types of **Nodes** to handle the different paths during the search. Conceptually, nodes are the structure that captures the information of the path by decorating the states with additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
