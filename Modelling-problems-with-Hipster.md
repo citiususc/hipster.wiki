@@ -7,7 +7,6 @@ Most of the time, we find that there are many actions that we can select for a g
 
 * **State**: a search problem is divided into states. The search process goes from state to state until it finds a path (a sequence of states) that leads from the initial state to the goal state. For example, a search in a maze can be modeled as a set of states, where each state is a tile of the maze that can be empty or not. The search then goes from tile to tile until it finds a path of empty tiles to escape the maze. In the case of a graph, each state is a vertex of the graph and a path between two vertices is just a sequence of vertices.
 * **Action**: the actions are the possible options that can be done in a particular state. For example, in the case of the maze, if we are in a particular tile (state), we may go up, down, left or right depending on if the tiles are empty or not. Each action leads to a different tile.
-* **Node**: conceptually, nodes are the structure that captures the information of the path during the search, such as the state, the cost of the path, etc. Each node has a pointer to the previous node that is used to reconstruct a path.
 
 A more detailed and very good explanation can be found in the "Artificial Intelligence: A modern approach" book. Next, we describe these components in detail and how can be implemented with Hipster.
 
@@ -49,5 +48,6 @@ TransitionFunction<String,Edge> tf = new TransitionFunction<String,Edge>() {
 }
 ```
 
-As you've seen, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Hipster uses different types of **Nodes**, which
-encapsulate states to provide additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
+As you've seen, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Hipster uses different types of **Nodes** to handle the different paths during the search. Conceptually, nodes are the structure that captures the information of the path by decorating the states with additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
+
+
