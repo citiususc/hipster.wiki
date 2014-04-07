@@ -27,15 +27,15 @@ Let's see how to solve this problem  with Hipster. Hipster provides a way to bui
 
 ```java
 HipsterGraphBuilder.MutableHashBasedDirectedGraph<String, WeightedEdge<Double>> graph =
-                HipsterGraphBuilder.newHashBasedDirectedGraph();
+        HipsterGraphBuilder.newHashBasedDirectedGraph();
 
-        graph.from("A").to("B").withEdge(WeightedEdge.create(4.0d))
-             .from("A").to("C").withEdge(WeightedEdge.create(2.0d))
-             .from("B").to("C").withEdge(WeightedEdge.create(5.0d))
-             .from("B").to("D").withEdge(WeightedEdge.create(10.0d))
-             .from("C").to("E").withEdge(WeightedEdge.create(3.0d))
-             .from("D").to("F").withEdge(WeightedEdge.create(11.0d))
-             .from("E").to("D").withEdge(WeightedEdge.create(4.0d));
+graph.from("A").to("B").withEdge(WeightedEdge.create(4.0d))
+     .from("A").to("C").withEdge(WeightedEdge.create(2.0d))
+     .from("B").to("C").withEdge(WeightedEdge.create(5.0d))
+     .from("B").to("D").withEdge(WeightedEdge.create(10.0d))
+     .from("C").to("E").withEdge(WeightedEdge.create(3.0d))
+     .from("D").to("F").withEdge(WeightedEdge.create(11.0d))
+     .from("E").to("D").withEdge(WeightedEdge.create(4.0d));
 ```
 
 Once created, we can use this graph to define our search problem in terms of actions and states:
