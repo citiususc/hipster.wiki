@@ -39,7 +39,7 @@ graph.from("E").to("D").withEdge(WeightedEdge.create(4.0d));
 Once created, we can use this graph to define our search problem in terms of actions and states. To do this, we have to define the components of the search problem, which are:
 * `ActionStateTransitionFunction<A,S>`: it says how can we navigate from state to state (S) using actions (A). Our states in this case are the vertices of the graph, and the edges are the actions that can be applied to each state.
 * `ActionFunction<A,S>`: provides a way to compute the actions that can be applied to a state to navigate to a different state. For example, there are two edges (actions) from A: one leads to vertex B and the other one to vertex C.
-* `CostFunction<A,S>`: evaluates the cost of applying an action to a state to go to a new state. For example, the cost of going from A to B is 4.0.
+* `CostFunction<A,S>`: evaluates the cost of applying an action to a state to go to a new state. For example, the cost of going from A to B is 4.0. Note that since actions are generic, in most cases you can define an action with the associated cost and therefore `CostFunction` only has to return the associated value of the action.
 
 These are the main components we need to define in order to find any shortest path in our example graph. 
 Each component can be implemented by extending each interface. Note that actions and states are generic. In this example, we are considering that states are Strings and actions are the edges of the graph, in this case WeightedEdges which hold a double value.
