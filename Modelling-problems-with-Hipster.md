@@ -48,10 +48,11 @@ Each component can be implemented by extending each interface. Note that actions
 The `ActionStateTransitionFunction` implementation would look like this:
 
 ```java
-ActionStateTransitionFunction<WeightedEdge,String,> tf = new ActionStateTransitionFunction<WeightedEdge,String,>() {
-    @override String apply(WeightedEdge action, String state){
-        return graph.vertexConnectedTo(state, action);
-    }
+ActionStateTransitionFunction<WeightedEdge,String,> tf = 
+    new ActionStateTransitionFunction<WeightedEdge,String,>() {
+        @override String apply(WeightedEdge action, String state){
+            return graph.vertexConnectedTo(state, action);
+        }
 }
 ```
 
