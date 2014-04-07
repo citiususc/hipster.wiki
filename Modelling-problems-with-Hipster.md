@@ -19,6 +19,8 @@ Let's build a simple directed weighted graph in Hipster to illustrate how to sea
 
 ![Shortest Path Graph Example](http://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shortest_path_with_direct_weights.svg/512px-Shortest_path_with_direct_weights.svg.png)
 
+Suppose the goal is to find the shortest path between A and F. As you can see, there are different paths to reach F, namely: 1) A->B->D->F, 2) A->C->E->D->F and 3) A->B->C->E->D-F. Each path has a different cost. For example, the cost of the first path is `4 + 10 + 11 = 25`, the second path `2 + 3 + 4 + 11 = 20` and the third path `4 + 5 + 3 + 4 + 11 = 27`. Thus, the shortest path is the second one with a cost of 20.
+
 Hipster provides some simple interfaces and classes to build basic graphs. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example [JGraphT](http://goo.gl/ynAZVS) or [JUNG](http://goo.gl/NOmCdB) are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
 
 ```java
@@ -47,7 +49,3 @@ TransitionFunction<String,Edge> tf = new TransitionFunction<String,Edge>() {
     }
 }
 ```
-
-Suppose the goal is to find the shortest path between A and F.
-
-For example, we can reach the state D from different paths, one from A->B->D and other from A->C->E->D and other from A->B->C->E->D. Thus, we can have multiple nodes with the same state but with different information.
