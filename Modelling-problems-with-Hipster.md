@@ -5,10 +5,11 @@ Generally, there are different ways of modelling and solve problems automaticall
 As you can see, we start with a initial state (board with some numbers), we apply a sequence of valid actions (a new number in the board) until we reach the goal state (the filled board). In general, we can define a state space search problem using these components:
 
 * **States**: a search problem is divided into states. The search process goes from state to state until it finds a path (a sequence of states) that leads from the initial state to the goal state. For example, a search in a maze can be modeled as a set of states, where each state is a tile of the maze that can be empty or not. The search then goes from tile to tile until it finds a path of empty tiles to escape the maze. In the case of a graph, each state is a vertex of the graph and a path between two vertices is just a sequence of vertices.
-  * **Initial state**:
-  * **Goal state**:
+  * **Initial state**: the state where the search starts in.
+  * **Goal state**: the state that represents the goal configuration of the problem we are trying to solve.
 
-* **Actions**: the actions are the possible options that can be done in a particular state. For example, in the case of the maze, if we are in a particular tile (state), we may go up, down, left or right depending on if the tiles are empty or not. Each action leads to a different tile.
+* **Actions**: the actions are the possible options that can be done in a particular state. For example, in the case of the sudoku, each action is the number and the place where we can put a possible valid number.
+
 * **Transition model**: it models how to navigate through states, that is, the effects of applying an action to a particular state.
 
 A more detailed and very good explanation can be found in the "Artificial Intelligence: A modern approach" book. Next, we describe these components in detail and how can be implemented with Hipster.
