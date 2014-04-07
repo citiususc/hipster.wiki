@@ -70,6 +70,7 @@ Finally, since we are using WeightedEdges with the cost, the `CostFunction` is t
 ```java
 CostFunction<WeightedEdge,String,Double> cf = new CostFunction<WeightedEdge,String,Double>() {
     @override Double evaluate(ActionState<WeightedEdge,String> actionState){
+        // Just get the value of the edge
         return actionState.getAction().getValue();
     }
 }
@@ -85,9 +86,8 @@ InformedSearchProblem<WeightedEdge,String> p = Problem.create()
                               .setTransitionFunction(tf)
                               .setCostFunction(cf)
                               .build();
-// Search the shortest path with Dijkstra's algorithm
-// and print it
-println(Hipster.createDijkstra(p).search());
+// Search the shortest path with Dijkstra's algorithm and print it
+System.out.println(Hipster.createDijkstra(p).search());
 ```
 
 As you've seen, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Hipster uses different types of **Nodes** to handle the different paths during the search. Conceptually, nodes are the structure that captures the information of the path by decorating the states with additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
