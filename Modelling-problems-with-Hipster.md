@@ -2,11 +2,14 @@ Generally, there are different ways of modelling and solve problems automaticall
 
 ![States for the Sudoku problem](https://raw.githubusercontent.com/pablormier/hipster/master/src/main/doc/sudoku.png?token=1433810__eyJzY29wZSI6IlJhd0Jsb2I6cGFibG9ybWllci9oaXBzdGVyL21hc3Rlci9zcmMvbWFpbi9kb2Mvc3Vkb2t1LnBuZyIsImV4cGlyZXMiOjEzOTc0ODkyMDR9--b59052dd7b3050be9064966d967f8fc724b174c2)
 
-As you can see, we start with a initial state (board with some numbers), we apply a sequence of valid actions (a new number in the board) until we reach the goal state (the filled board). 
-Most of the time, we find that there are many actions that we can select for a given state, and each action leads to a different path.
+As you can see, we start with a initial state (board with some numbers), we apply a sequence of valid actions (a new number in the board) until we reach the goal state (the filled board). In general, we can define a state space search problem using these components:
 
-* **State**: a search problem is divided into states. The search process goes from state to state until it finds a path (a sequence of states) that leads from the initial state to the goal state. For example, a search in a maze can be modeled as a set of states, where each state is a tile of the maze that can be empty or not. The search then goes from tile to tile until it finds a path of empty tiles to escape the maze. In the case of a graph, each state is a vertex of the graph and a path between two vertices is just a sequence of vertices.
-* **Action**: the actions are the possible options that can be done in a particular state. For example, in the case of the maze, if we are in a particular tile (state), we may go up, down, left or right depending on if the tiles are empty or not. Each action leads to a different tile.
+* **States**: a search problem is divided into states. The search process goes from state to state until it finds a path (a sequence of states) that leads from the initial state to the goal state. For example, a search in a maze can be modeled as a set of states, where each state is a tile of the maze that can be empty or not. The search then goes from tile to tile until it finds a path of empty tiles to escape the maze. In the case of a graph, each state is a vertex of the graph and a path between two vertices is just a sequence of vertices.
+  * **Initial state**:
+  * **Goal state**:
+
+* **Actions**: the actions are the possible options that can be done in a particular state. For example, in the case of the maze, if we are in a particular tile (state), we may go up, down, left or right depending on if the tiles are empty or not. Each action leads to a different tile.
+* **Transition model**: it models how to navigate through states, that is, the effects of applying an action to a particular state.
 
 A more detailed and very good explanation can be found in the "Artificial Intelligence: A modern approach" book. Next, we describe these components in detail and how can be implemented with Hipster.
 
