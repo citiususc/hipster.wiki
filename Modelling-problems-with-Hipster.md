@@ -19,10 +19,7 @@ Let's build a simple directed weighted graph in Hipster to illustrate how to sea
 
 ![Shortest Path Graph Example](http://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shortest_path_with_direct_weights.svg/512px-Shortest_path_with_direct_weights.svg.png)
 
-### Using Hipster to find the shortest path of a graph
-Hipster provides the necessary "pieces" and algorithms to solve this kind of problems by searching over a set of discrete states. As we've seen so far, we have a initial state, a goal state, a set of actions that we can apply in each state, transitions between states that "move" the search applying actions to states to "transit" towards new states. 
-
-Now, let's build with Hipster the graph of the previous example using Hipster. For this purpose, Hipster provides some simple interfaces and classes to build basic graphs. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example [JGraphT](http://goo.gl/ynAZVS) or [JUNG](http://goo.gl/NOmCdB) are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
+Hipster provides some simple interfaces and classes to build basic graphs. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example [JGraphT](http://goo.gl/ynAZVS) or [JUNG](http://goo.gl/NOmCdB) are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
 
 ```java
 HashBasedHipsterDirectedGraph<String,Double> graph = HashBasedHipsterDirectedGraph.create();
