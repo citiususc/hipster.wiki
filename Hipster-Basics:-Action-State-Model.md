@@ -1,10 +1,13 @@
-The easiest way to understand the basic concepts is working with graphs. A graph is a structure studied in Graph Theory which consists of basically a set of vertex and edges connecting them. Graphs are widely used in lot of fields to model problems. Note that although is very easy to work with graphs in Hipster, Hipster does not force you to define or adapt your search problem in terms of graphs. Instead, it uses some general functions to operate with the concepts of your problem in terms of actions, states and nodes.
+
 
 ### Action, States and Nodes
 
 * **State**: a search problem is divided into states. The search process goes from state to state until it finds a path (a sequence of states) that leads from the initial state to the goal state. For example, a search in a maze can be modeled as a set of states, where each state is a tile of the maze that can be empty or not. The search then goes from tile to tile until it finds a path of empty tiles to escape the maze. In the case of a graph, each state is a vertex of the graph and a path between two vertices is just a sequence of vertices.
 * **Action**: the actions are the possible options that can be done in a particular state. For example, in the case of the maze, if we are in a particular tile (state), we may go up, down, left or right depending on if the tiles are empty or not. Each action leads to a different tile.
 * **Node**: conceptually, nodes are the structure that captures the information of the path during the search, such as the state, the cost of the path, etc. Each node has a pointer to the previous node that is used to reconstruct a path.
+
+### Graph shortest path example
+The easiest way to understand the basic concepts is working with graphs. A graph is a structure studied in Graph Theory which consists of basically a set of vertex and edges connecting them. Graphs are widely used in lot of fields to model problems. Note that although is very easy to work with graphs in Hipster, Hipster does not force you to define or adapt your search problem in terms of graphs. Instead, it uses some general functions to operate with the concepts of your problem in terms of actions, states and nodes.
 
 Let's build a simple directed weighted graph in Hipster to illustrate how to search the shortest path between two vertices using the action state model. A [directed (weighted) graph](http://en.wikipedia.org/wiki/Directed_graph) is a graph whose edges have a direction and a weight associated with them. Consider the following example from [Wikipedia](http://en.wikipedia.org/wiki/Shortest_path_problem):
 
