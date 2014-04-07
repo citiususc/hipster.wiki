@@ -8,7 +8,7 @@ As you can see, we start with a initial state (board with some numbers), we appl
 
 Hipster provides the necessary "pieces" and algorithms to solve this kind of problems by searching over a set of discrete states. As we've seen, we have a initial state, a goal state, a set of actions that we can apply in each state, transitions between states that "move" the search applying actions to states to "transit" towards new states. 
 
-Most of the time, we find that there are many actions that we can select for a given state. Each action leads to a different path. Actually, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Therefore, we need a new concept, **Nodes**, which
+Most of the time, we find that there are many actions that we can select for a given state, and each action leads to a different path. Actually, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Therefore, we need a new concept, **Nodes**, which
 encapsulate states to provide additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
 
 Summarizing, these are the main components of a search problem:
