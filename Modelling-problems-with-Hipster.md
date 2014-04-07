@@ -2,20 +2,15 @@ Generally, there are different ways of modelling and solve problems automaticall
 
 ![States for the Sudoku problem](https://raw.githubusercontent.com/pablormier/hipster/master/src/main/doc/sudoku.png?token=1433810__eyJzY29wZSI6IlJhd0Jsb2I6cGFibG9ybWllci9oaXBzdGVyL21hc3Rlci9zcmMvbWFpbi9kb2Mvc3Vkb2t1LnBuZyIsImV4cGlyZXMiOjEzOTc0ODkyMDR9--b59052dd7b3050be9064966d967f8fc724b174c2)
 
-As you can see, we start with a initial state (board with some numbers), we apply a sequence of valid actions (a new number in the board) until we reach the goal state (the filled board). A more detailed and very good explanation can be found in the "Artificial Intelligence: A modern approach" book. Next, we describe these components in detail and how can be implemented with Hipster.
-
-### Actions, States and Nodes
-
-Hipster provides the necessary "pieces" and algorithms to solve this kind of problems by searching over a set of discrete states. As we've seen, we have a initial state, a goal state, a set of actions that we can apply in each state, transitions between states that "move" the search applying actions to states to "transit" towards new states. 
-
+As you can see, we start with a initial state (board with some numbers), we apply a sequence of valid actions (a new number in the board) until we reach the goal state (the filled board). 
 Most of the time, we find that there are many actions that we can select for a given state, and each action leads to a different path. Actually, there may exist multiple different sequence of actions (paths) to reach the goal, some of which are shorter than others. Therefore, we need a new concept, **Nodes**, which
 encapsulate states to provide additional information such as the cost of the path, the action used to reach the current state, etc. Nodes contain also a pointer to the parent node which allow us to reconstruct the full path of the search, that is, the states and actions we used to reach the current state.
-
-Summarizing, these are the main components of a search problem:
 
 * **State**: a search problem is divided into states. The search process goes from state to state until it finds a path (a sequence of states) that leads from the initial state to the goal state. For example, a search in a maze can be modeled as a set of states, where each state is a tile of the maze that can be empty or not. The search then goes from tile to tile until it finds a path of empty tiles to escape the maze. In the case of a graph, each state is a vertex of the graph and a path between two vertices is just a sequence of vertices.
 * **Action**: the actions are the possible options that can be done in a particular state. For example, in the case of the maze, if we are in a particular tile (state), we may go up, down, left or right depending on if the tiles are empty or not. Each action leads to a different tile.
 * **Node**: conceptually, nodes are the structure that captures the information of the path during the search, such as the state, the cost of the path, etc. Each node has a pointer to the previous node that is used to reconstruct a path.
+
+A more detailed and very good explanation can be found in the "Artificial Intelligence: A modern approach" book. Next, we describe these components in detail and how can be implemented with Hipster.
 
 ### Graph shortest path example
 The easiest way to understand the basic concepts is working with graphs. A graph is a structure studied in Graph Theory which consists of basically a set of vertex and edges connecting them. Graphs are widely used in lot of fields to model problems. Note that although is very easy to work with graphs in Hipster, Hipster does not force you to define or adapt your search problem in terms of graphs. Instead, it uses some general functions to operate with the concepts of your problem in terms of actions, states and nodes.
@@ -24,7 +19,10 @@ Let's build a simple directed weighted graph in Hipster to illustrate how to sea
 
 ![Shortest Path Graph Example](http://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Shortest_path_with_direct_weights.svg/512px-Shortest_path_with_direct_weights.svg.png)
 
-We can build this graph with Hipster using HipsterGraph. HipsterGraph provides a way to build simple graphs for search problems. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example [JGraphT](http://goo.gl/ynAZVS) or [JUNG](http://goo.gl/NOmCdB) are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
+### Using Hipster to find the shortest path of a graph
+Hipster provides the necessary "pieces" and algorithms to solve this kind of problems by searching over a set of discrete states. As we've seen so far, we have a initial state, a goal state, a set of actions that we can apply in each state, transitions between states that "move" the search applying actions to states to "transit" towards new states. 
+
+Now, let's build with Hipster the graph of the previous example using Hipster. For this purpose, Hipster provides some simple interfaces and classes to build basic graphs. However, **Hipster is NOT a graph library**. If you need advanced features, we encourage you to use a specialized library for graphs. There are many options out there, for example [JGraphT](http://goo.gl/ynAZVS) or [JUNG](http://goo.gl/NOmCdB) are good options if you need special graph algorithms and visualization capabilities. Hipster provides an adapter to work with these graph libraries.
 
 ```java
 HashBasedHipsterDirectedGraph<String,Double> graph = HashBasedHipsterDirectedGraph.create();
