@@ -80,13 +80,15 @@ CostFunction<WeightedEdge,String,Double> cf = new CostFunction<WeightedEdge,Stri
 That's it. Now, we can create a Hipster Problem with these elements and apply an algorithm to find the shortest path:
 
 ```java
-InformedSearchProblem<WeightedEdge,String> p = Problem.create()
-                              .withActions(WeightedEdge.class)
-                              .withStates(String.class)
-                              .setActionFunction(af)
-                              .setTransitionFunction(tf)
-                              .setCostFunction(cf)
-                              .build();
+InformedSearchProblem<WeightedEdge,String> p =
+    ProblemBuilder.create()
+        .initialState(fromVertex)
+        .goalState(toVertex)
+        .defineProblemWithExplicitActions(WeightedEdge.class)
+	    .useTransitionFunction(tf)
+	    .useCostFunction(cf)
+	    .build();
+
 // Search the shortest path with Dijkstra's algorithm and print it
 System.out.println(Hipster.createDijkstra(p).search());
 ```
