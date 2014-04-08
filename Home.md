@@ -50,7 +50,7 @@ HipsterDirectedGraph<String,WeightedEdge> graph =
 // Search the shortest path with Dijkstra's algorithm and print the result
 System.out.println(Hipster.createDijkstra(GraphProblem.from("A").to("B").in(graph)).search());
 ```
-But that's not all!. Hipster comes with different problem examples that illustrate how Hipster can be used to define a search problem to find a path in a maze, solve the eight puzzle problem, N-Queens problem, etc.
+But that's not all!. Hipster comes with different problem examples that illustrate how Hipster can be used to solve a wide variety of problems such as the eight puzzle problem, N-Queens problem, etc.
 
 ### What's next?
 
