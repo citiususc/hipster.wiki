@@ -34,3 +34,21 @@ Alternatively, you can download the latest jar library here:
 ### Basic usage
 
 Hipster comes with different problem examples that illustrate how Hipster can be used to define a search problem, such as graph shortest path problems, mazes, eight puzzle problem, N-Queens problem, etc.
+
+Here is a quick example of how to search a shortest path in a graph with Dijkstra's algorithm:
+
+```java
+// Create a simple weighted directed graph with Hipster
+HipsterDirectedGraph<String,WeightedEdge> graph =
+   GraphBuilder.<String,WeightedEdge>newDirectedGraph()
+     .from("A").to("B").withEdge(WeightedEdge.create(4.0d))
+     .from("A").to("C").withEdge(WeightedEdge.create(2.0d))
+     .from("B").to("C").withEdge(WeightedEdge.create(5.0d))
+     .from("B").to("D").withEdge(WeightedEdge.create(10.0d))
+     .from("C").to("E").withEdge(WeightedEdge.create(3.0d))
+     .from("D").to("F").withEdge(WeightedEdge.create(11.0d))
+     .from("E").to("D").withEdge(WeightedEdge.create(4.0d));
+
+// Search the shortest path with Dijkstra's algorithm and print it
+System.out.println(Hipster.createDijkstra(GraphProblem.from("A").to("B").in(graph)).search());
+```
