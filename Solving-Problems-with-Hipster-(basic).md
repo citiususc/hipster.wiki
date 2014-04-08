@@ -49,17 +49,19 @@ The `TransitionFunction` implementation would look like this:
 
 ```java
 TransitionFunction<WeightedEdge,String> tf = new TransitionFunction<WeightedEdge, String>() {
-        @Override Iterable<ActionState<WeightedEdge, String>> transitionsFrom(V state) {
+        @Override Iterable<ActionState<WeightedEdge, String>> transitionsFrom(String sourceState) {
             // Generate a set of successors
             Set<ActionState<WeightedEdge, String>> succ = new HashSet<ActionState<WeightedEdge, String>>();
-            for (WeightedEdge edge : graph.outgoingEdgesFrom(state)) {
+            for (WeightedEdge edge : graph.outgoingEdgesFrom(sourceState)) {
                 succ.add(ActionState.create(edge, graph.targetVertexOf(edge)));
             }
             return succ;
         }
     }
 ```
-As you can see, the transition function returns an iterable of `ActionStates` that contain the action (`WeightedEdge`) applied and the new successor state (a String vertex) for a given state. To compute the successors, we just need to check the outgoing edges connected with the current state (these are our actions) and get the vertex connected on the other side of the edge (which represents the successor state). 
+As you can see, the transition function returns an iterable of `ActionStates` that contain the action (`WeightedEdge`) applied and the new successor state (a String vertex) for a given state. To compute the successors, we just need to check the outgoing edges connected with the current state (these are our actions) and get the vertex connected on the other side of the edge (which represents the successor state).
+For example, if we call `tf.transitionsFrom("C")` it will return a set with one `ActionState`, where 
+the action is the `WeightedEdge` with the value 3.0 and the state is "E".
 
 We also need a function to evaluate a transition. Since we are using WeightedEdges with the cost, the `CostFunction` is trivial:
 
