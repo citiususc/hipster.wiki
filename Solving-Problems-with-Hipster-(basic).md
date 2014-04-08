@@ -10,9 +10,9 @@ As you can see, we start with a initial state (board with some numbers), we appl
 
 * **Actions**: the actions are the possible options that can be done in a particular state. For example, in the case of the sudoku, each action is the number and the place where we can put a possible valid number.
 
-* **Transition model**: it models how to navigate through states, that is, the effects of applying an action to a particular state.
+* **Transition model**: it models how to navigate through states, that is, the effects of applying an action to a particular state to obtain a **successor** state.
 
-A more detailed and very good explanation can be found in the "Artificial Intelligence: A modern approach" book. Next, we describe these components in detail and how can be implemented with Hipster.
+A more detailed and very good explanation can be found in the _"Artificial Intelligence: A modern approach"_ book. Next, we describe these components in detail and how can be implemented with Hipster.
 
 ### Graph shortest path example
 The easiest way to understand the basic concepts is working with graphs. A graph is a structure studied in Graph Theory which consists of basically a set of vertex and edges connecting them. Graphs are widely used in lot of fields to model problems. Note that although is very easy to work with graphs in Hipster, Hipster does not force you to define or adapt your search problem in terms of graphs. Instead, it uses some general functions to operate with the concepts of your problem in terms of actions, states and nodes.
