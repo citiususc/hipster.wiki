@@ -85,9 +85,9 @@ InformedSearchProblem<WeightedEdge,String> p =
       .initialState(fromVertex)
       .goalState(toVertex)
       .defineProblemWithExplicitActions(WeightedEdge.class)
-	  .useTransitionFunction(tf)
-	  .useCostFunction(cf)
-	  .build();
+	     .useTransitionFunction(tf)
+	     .useCostFunction(cf)
+	     .build();
 
 // Search the shortest path with Dijkstra's algorithm and print it
 System.out.println(Hipster.createDijkstra(p).search());
