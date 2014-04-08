@@ -92,4 +92,6 @@ System.out.println(Hipster.createDijkstra(p).search());
 ```
 `output: Search Result {Search time=536.2 μs, total iterations=7, optimal path=[A, C, E, D, F]}`
 
-Hipster provides you different degrees of abstraction so you can implement your problem at different levels. For example, some problems can be described easily using actions and states whereas in other problems actions are implicit and you just want to implement a function that goes directly from state to other states without worrying about actions.
+This is not the only way to model a problem in Hipster. Hipster provides different degrees of abstraction so you can implement your problem at different levels. For example, some problems can be described easily using actions and states whereas in other problems actions are implicit and you just want to implement a function that goes directly from state to other states without worrying about actions.
+
+Next, you can read more about modeling problems [here](https://github.com/pablormier/hipster/wiki/Components-for-building-a-problem-(basic)).
