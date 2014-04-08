@@ -50,6 +50,7 @@ The `TransitionFunction` implementation would look like this:
 ```java
 TransitionFunction<WeightedEdge,String> tf = new TransitionFunction<WeightedEdge, String>() {
         @Override Iterable<ActionState<WeightedEdge, String>> transitionsFrom(V state) {
+            // Generate a set of successors
             Set<ActionState<WeightedEdge, String>> succ = new HashSet<ActionState<WeightedEdge, String>>();
             for (WeightedEdge edge : graph.outgoingEdgesFrom(state)) {
                 succ.add(ActionState.create(edge, graph.targetVertexOf(edge)));
