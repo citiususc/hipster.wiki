@@ -39,35 +39,30 @@ HipsterDirectedGraph<String,WeightedEdge> graph =
 
 Once created, we can use this graph to define our search problem in terms of actions and states:
 
-* `ActionStateTransitionFunction<A,S>`: it says how can we navigate from state to state (S) using actions (A). Our states in this case are the vertices of the graph, and the edges are the actions that can be applied to each state.
-* `ActionFunction<A,S>`: provides a way to compute the actions that can be applied to a state to navigate to a different state. For example, there are two edges (actions) from A: one leads to vertex B and the other one to vertex C.
+* `TransitionFunction<A,S>`: it says how can we navigate from state to state (S) using actions (A). Our states in this case are the vertices of the graph, and the edges are the actions that can be applied to each state.
 * `CostFunction<A,S>`: evaluates the cost of applying an action to a state to go to a new state. For example, the cost of going from A to B is 4.0. Note that since actions are generic, in most cases you can define an action with the associated cost and therefore `CostFunction` only has to return the associated value of the action.
 
 These are the main components we need to define in order to find any shortest path in our example graph. 
 Each component can be implemented by extending each interface. Note that actions and states are generic. In this example, we are considering that states are Strings and actions are the edges of the graph, in this case WeightedEdges which hold a double value.
 
-The `ActionStateTransitionFunction` implementation would look like this:
+The `TransitionFunction` implementation would look like this:
 
 ```java
-ActionStateTransitionFunction<WeightedEdge,String,> tf = 
-    new ActionStateTransitionFunction<WeightedEdge,String,>() {
-        @override String apply(WeightedEdge action, String state){
-            return graph.vertexConnectedTo(state, action);
-        }
-}
-```
-
-Now, we define the `ActionFunction` that lists all the possible actions for a given state. In this case, listing all the edges connected to a vertex:
-
-```java
-ActionFunction<WeightedEdge,String> af = new ActionFunction<WeightedEdge,String>() {
-    @override Set<WeightedEdge> actionsFor(String state){
-        return graph.outgoingEdgesFrom(state);
+TransitionFunction<WeightedEdge,String,> tf = 
+    new TransitionFunction<WeightedEdge, String>() {
+    @Override public Iterable<ActionState<WeightedEdge, String>> transitionsFrom(String state) {
+	Set<ActionState<WeightedEdge, String>> successors = new HashSet<ActionState<WeightedEdge, String>>();
+	for (WeightedEdge edge : graph.outgoingEdgesFrom(state)) {
+	    successors.add(new ActionState<WeightedEdge, String>(edge, graph.targetVertexOf(edge)));
+	}
+	return successors;
     }
 }
 ```
+As you can see, the transition function returns an iterable of `ActionStates<A,S>` that contain the action (WeightedEdge) applied and the new successor state (a String vertex) for a given state. To compute the successors, we just need to check the outgoing edges connected with the current state (these are our actions) and get the vertex connected on the other side of the edge (which represents the successor state). 
 
-Finally, since we are using WeightedEdges with the cost, the `CostFunction` is trivial:
+We also need a function to evaluate a transition. Since we are using WeightedEdges with the cost, the `CostFunction` is trivial:
+
 ```java
 CostFunction<WeightedEdge,String,Double> cf = new CostFunction<WeightedEdge,String,Double>() {
     @override Double evaluate(ActionState<WeightedEdge,String> actionState){
