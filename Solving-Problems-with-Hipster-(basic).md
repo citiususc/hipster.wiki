@@ -52,7 +52,7 @@ new TransitionFunction<WeightedEdge, String>() {
         @Override public Iterable<ActionState<WeightedEdge, String>> transitionsFrom(V state) {
             Set<ActionState<WeightedEdge, String>> succ = new HashSet<ActionState<WeightedEdge, String>>();
             for (WeightedEdge edge : graph.outgoingEdgesFrom(state)) {
-                succ.add(new ActionState<WeightedEdge, String>(edge, graph.targetVertexOf(edge)));
+                succ.add(ActionState.create(edge, graph.targetVertexOf(edge)));
             }
             return succ;
         }
