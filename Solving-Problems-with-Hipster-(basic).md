@@ -58,7 +58,7 @@ new TransitionFunction<WeightedEdge, String>() {
         }
     }
 ```
-As you can see, the transition function returns an iterable of `ActionStates<A,S>` that contain the action (WeightedEdge) applied and the new successor state (a String vertex) for a given state. To compute the successors, we just need to check the outgoing edges connected with the current state (these are our actions) and get the vertex connected on the other side of the edge (which represents the successor state). 
+As you can see, the transition function returns an iterable of `ActionStates` that contain the action (`WeightedEdge`) applied and the new successor state (a String vertex) for a given state. To compute the successors, we just need to check the outgoing edges connected with the current state (these are our actions) and get the vertex connected on the other side of the edge (which represents the successor state). 
 
 We also need a function to evaluate a transition. Since we are using WeightedEdges with the cost, the `CostFunction` is trivial:
 
