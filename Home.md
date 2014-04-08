@@ -31,9 +31,7 @@ The easiest way to start coding with Hipster is using maven to configure a new p
 
 Alternatively, you can download the latest jar library here:
 
-### Basic usage
-
-Hipster comes with different problem examples that illustrate how Hipster can be used to define a search problem, such as graph shortest path problems, mazes, eight puzzle problem, N-Queens problem, etc.
+### Quick Example
 
 Here is a quick example of how to search a shortest path in a graph with Dijkstra's algorithm:
 
@@ -49,6 +47,11 @@ HipsterDirectedGraph<String,WeightedEdge> graph =
      .from("D").to("F").withEdge(WeightedEdge.create(11.0d))
      .from("E").to("D").withEdge(WeightedEdge.create(4.0d));
 
-// Search the shortest path with Dijkstra's algorithm and print it
+// Search the shortest path with Dijkstra's algorithm and print the result
 System.out.println(Hipster.createDijkstra(GraphProblem.from("A").to("B").in(graph)).search());
 ```
+But that's not all!. Hipster comes with different problem examples that illustrate how Hipster can be used to define a search problem to find a path in a maze, solve the eight puzzle problem, N-Queens problem, etc.
+
+### What's next?
+
+If you want to learn how to solve a problem by searching with Hipster, check the wiki to [learn the basics](https://github.com/pablormier/hipster/wiki/Solving-problems-with-Hipster) and the JavaDoc documentation. There are also a few implemented examples here.
