@@ -49,7 +49,7 @@ The `TransitionFunction` implementation would look like this:
 
 ```java
 TransitionFunction<WeightedEdge,String> tf = new TransitionFunction<WeightedEdge, String>() {
-        @Override public Iterable<ActionState<WeightedEdge, String>> transitionsFrom(V state) {
+        @Override Iterable<ActionState<WeightedEdge, String>> transitionsFrom(V state) {
             Set<ActionState<WeightedEdge, String>> succ = new HashSet<ActionState<WeightedEdge, String>>();
             for (WeightedEdge edge : graph.outgoingEdgesFrom(state)) {
                 succ.add(ActionState.create(edge, graph.targetVertexOf(edge)));
@@ -64,7 +64,7 @@ We also need a function to evaluate a transition. Since we are using WeightedEdg
 
 ```java
 CostFunction<WeightedEdge,String,Double> cf = new CostFunction<WeightedEdge,String,Double>() {
-    @override Double evaluate(ActionState<WeightedEdge,String> actionState){
+    @Override Double evaluate(ActionState<WeightedEdge,String> actionState){
         // Just get the value of the edge
         return actionState.getAction().getValue();
     }
