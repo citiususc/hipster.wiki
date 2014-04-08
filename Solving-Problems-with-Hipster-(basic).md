@@ -81,13 +81,13 @@ That's it. Now, we can create a Hipster Problem with these elements and apply an
 
 ```java
 InformedSearchProblem<WeightedEdge,String> p =
-    ProblemBuilder.create()
-        .initialState(fromVertex)
-        .goalState(toVertex)
-        .defineProblemWithExplicitActions(WeightedEdge.class)
-	    .useTransitionFunction(tf)
-	    .useCostFunction(cf)
-	    .build();
+  ProblemBuilder.create()
+      .initialState(fromVertex)
+      .goalState(toVertex)
+      .defineProblemWithExplicitActions(WeightedEdge.class)
+	  .useTransitionFunction(tf)
+	  .useCostFunction(cf)
+	  .build();
 
 // Search the shortest path with Dijkstra's algorithm and print it
 System.out.println(Hipster.createDijkstra(p).search());
