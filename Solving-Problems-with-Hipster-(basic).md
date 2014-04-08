@@ -63,6 +63,8 @@ As you can see, the transition function returns an iterable of `ActionStates` th
 For example, if we call `tf.transitionsFrom("C")` it will return a set with one `ActionState`, where 
 the action is the `WeightedEdge` with the value 3.0 and the state is "E".
 
+![Transition example from C to E](https://raw.githubusercontent.com/pablormier/hipster/master/src/main/doc/transition-example.png?token=1433810__eyJzY29wZSI6IlJhd0Jsb2I6cGFibG9ybWllci9oaXBzdGVyL21hc3Rlci9zcmMvbWFpbi9kb2MvdHJhbnNpdGlvbi1leGFtcGxlLnBuZyIsImV4cGlyZXMiOjEzOTc1ODAxMzN9--7ff03ddc5942e69998efeefe54cbc817dd463346)
+
 We also need a function to evaluate a transition. Since we are using WeightedEdges with the cost, the `CostFunction` is trivial:
 
 ```java
