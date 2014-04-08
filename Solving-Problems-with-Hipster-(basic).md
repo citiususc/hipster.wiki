@@ -48,16 +48,15 @@ Each component can be implemented by extending each interface. Note that actions
 The `TransitionFunction` implementation would look like this:
 
 ```java
-TransitionFunction<WeightedEdge,String,> tf = 
-    new TransitionFunction<WeightedEdge, String>() {
-    @Override public Iterable<ActionState<WeightedEdge, String>> transitionsFrom(String state) {
-	Set<ActionState<WeightedEdge, String>> successors = new HashSet<ActionState<WeightedEdge, String>>();
-	for (WeightedEdge edge : graph.outgoingEdgesFrom(state)) {
-	    successors.add(new ActionState<WeightedEdge, String>(edge, graph.targetVertexOf(edge)));
-	}
-	return successors;
+new TransitionFunction<WeightedEdge, String>() {
+        @Override public Iterable<ActionState<WeightedEdge, String>> transitionsFrom(V state) {
+            Set<ActionState<WeightedEdge, String>> succ = new HashSet<ActionState<WeightedEdge, String>>();
+            for (WeightedEdge edge : graph.outgoingEdgesFrom(state)) {
+                succ.add(new ActionState<WeightedEdge, String>(edge, graph.targetVertexOf(edge)));
+            }
+            return succ;
+        }
     }
-}
 ```
 As you can see, the transition function returns an iterable of `ActionStates<A,S>` that contain the action (WeightedEdge) applied and the new successor state (a String vertex) for a given state. To compute the successors, we just need to check the outgoing edges connected with the current state (these are our actions) and get the vertex connected on the other side of the edge (which represents the successor state). 
 
