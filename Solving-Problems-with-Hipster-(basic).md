@@ -76,8 +76,8 @@ That's it. Now, we can create a Hipster Problem with these elements and apply an
 ```java
 InformedSearchProblem<WeightedEdge,String> p =
   ProblemBuilder.create()
-      .initialState(fromVertex)
-      .goalState(toVertex)
+      .initialState("A")
+      .goalState("F")
       .defineProblemWithExplicitActions(WeightedEdge.class)
 	     .useTransitionFunction(tf)
 	     .useCostFunction(cf)
