@@ -73,7 +73,6 @@ CostFunction<WeightedEdge,String,Double> cf = new CostFunction<WeightedEdge,Stri
     }
 }
 ```
-
 That's it. Now, we can create a Hipster Problem with these elements and apply an algorithm to find the shortest path:
 
 ```java
