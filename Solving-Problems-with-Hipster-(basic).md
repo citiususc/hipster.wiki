@@ -48,7 +48,7 @@ Each component can be implemented by extending each interface. Note that actions
 The `TransitionFunction` implementation would look like this:
 
 ```java
-new TransitionFunction<WeightedEdge, String>() {
+TransitionFunction<WeightedEdge,String> tf = new TransitionFunction<WeightedEdge, String>() {
         @Override public Iterable<ActionState<WeightedEdge, String>> transitionsFrom(V state) {
             Set<ActionState<WeightedEdge, String>> succ = new HashSet<ActionState<WeightedEdge, String>>();
             for (WeightedEdge edge : graph.outgoingEdgesFrom(state)) {
