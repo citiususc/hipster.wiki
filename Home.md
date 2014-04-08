@@ -8,6 +8,10 @@ Hipster is a heuristic java search library that allows you to implement and solv
 
 The easiest way to start coding with Hipster is using maven to configure a new project with the Hipster dependencies. Just paste the following snippet in the main pom.xml:
 
+##### Stable releases
+
+Hipster is still under active development and the API is subject to changes. Meanwhile, you can start playing with the latest development snapshot.
+
 ##### Snapshots (latest development build)
 
 ````xml
