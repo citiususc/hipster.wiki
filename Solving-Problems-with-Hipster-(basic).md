@@ -69,9 +69,9 @@ We also need a function to evaluate a transition. Since we are using WeightedEdg
 
 ```java
 CostFunction<WeightedEdge,String,Double> cf = new CostFunction<WeightedEdge,String,Double>() {
-    @Override Double evaluate(Transition<WeightedEdge,String> actionState){
+    @Override Double evaluate(Transition<WeightedEdge,String> t){
         // Just get the value of the edge
-        return actionState.getAction().getValue();
+        return t.getAction().getValue();
     }
 }
 ```
