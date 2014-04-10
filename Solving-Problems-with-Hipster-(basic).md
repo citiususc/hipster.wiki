@@ -40,7 +40,7 @@ HipsterDirectedGraph<String,WeightedEdge> graph =
 Once created, we can use this graph to define our search problem in terms of actions and states:
 
 * `TransitionFunction<A,S>`: it says how can we navigate from state to state (S) using actions (A). Our states in this case are the vertices of the graph, and the edges are the actions that can be applied to each state.
-* `CostFunction<A,S,C>`: evaluates the cost (C) of applying an action (A) to a state (S) to go to a new state. For example, the cost of going from A to B is 4.0. Note that since actions are generic, in most cases you can define an action with the associated cost and therefore `CostFunction` only has to return the associated value of the action. As you can see, costs are generic too. However, most of the time you don't
+* `CostFunction<A,S,C>`: evaluates the cost (C) of applying an action (A) to a state (S) to go to a new state. For example, the cost of going from A to B is 4.0. Note that since actions are generic, in most cases you can define an action with the associated cost and therefore `CostFunction` only has to return the associated value of the action. Note that costs are generic too. However, most of the time you don't
 need to work with special costs, just with doubles. For example, to facilitate the creation of search
 problems, `ProblemBuilder` component assumes that costs are Double, so you have to provide a 
 `CostFunction<A,S,Double>`.
