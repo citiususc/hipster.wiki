@@ -82,7 +82,7 @@ InformedSearchProblem<WeightedEdge,String> p =
   ProblemBuilder.create()
       .initialState("A")
       .goalState("F")
-      .defineProblemWithExplicitActions(WeightedEdge.class)
+      .defineProblemWithExplicitActions()
 	     .useTransitionFunction(tf)
 	     .useCostFunction(cf)
 	     .build();
