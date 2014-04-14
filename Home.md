@@ -58,4 +58,4 @@ But that's not all!. Hipster comes with different problem examples that illustra
 
 ### What's next?
 
-If you want to learn how to solve a problem by searching with Hipster, check the wiki to [learn the basics](https://github.com/pablormier/hipster/wiki/Solving-problems-with-Hipster) and the JavaDoc documentation. There are also a few implemented examples here.
+If you want to learn how to solve a problem by searching with Hipster, check the wiki to [learn the basics](Solving-Problems-with-Hipster-(basic)) and the JavaDoc documentation. There are also a few implemented examples here.
