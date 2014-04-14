@@ -1,6 +1,6 @@
 Generally, there are different ways of modeling and solve problems automatically. One common way of solving problems consists in dividing the whole problem in a **discrete state space** where a solution can be represented as a sequence of **actions** that leads from a **initial state** of our problem to the **goal state** which represents the solution of our problem. For example, imagine a Sudoku and pay attention in the way in which we use to think and solve it. We start with a board with some numbers and empty tiles. This is our initial state of the sudoku problem. Each time we put a new valid number that satisfy the rules of the game, we move from the current state to a new valid state which is closer to the solution. For each state, we evaluate the possibilities we have and then we select and place a number in a tile, that is, we perform an action in the current state of the game that leads to a new state, a new configuration of the sudoku. We keep placing numbers until we reach the goal state, that is, a completely filled board.
 
-![States for the Sudoku problem](https://raw.githubusercontent.com/pablormier/hipster/master/src/main/doc/sudoku.png?token=1433810__eyJzY29wZSI6IlJhd0Jsb2I6cGFibG9ybWllci9oaXBzdGVyL21hc3Rlci9zcmMvbWFpbi9kb2Mvc3Vkb2t1LnBuZyIsImV4cGlyZXMiOjEzOTc0ODkyMDR9--b59052dd7b3050be9064966d967f8fc724b174c2)
+![States for the Sudoku problem](images/sudoku.png)
 
 As you can see, we start with a initial state (board with some numbers), we apply a sequence of valid actions (a new number in the board) until we reach the goal state (the filled board). In general, we can define a state space search problem using these components:
 
@@ -64,7 +64,7 @@ As you can see, the transition function returns an iterable of `Transitions` tha
 For example, if we call `tf.transitionsFrom("C")` it will return a set with one `Transition`, where 
 the action is the `WeightedEdge` with the value 3.0 and the state is "E".
 
-![Transition example from C to E](https://raw.githubusercontent.com/pablormier/hipster/master/src/main/doc/transition-example.png?token=1433810__eyJzY29wZSI6IlJhd0Jsb2I6cGFibG9ybWllci9oaXBzdGVyL21hc3Rlci9zcmMvbWFpbi9kb2MvdHJhbnNpdGlvbi1leGFtcGxlLnBuZyIsImV4cGlyZXMiOjEzOTc1ODAxMzN9--7ff03ddc5942e69998efeefe54cbc817dd463346)
+![Transition example from C to E](images/transition-example.png)
 
 We also need a function to evaluate a transition. Since we are using WeightedEdges which use a double cost for the edges, we define our `CostFunction` using Doubles as the cost type:
 
@@ -93,4 +93,4 @@ System.out.println(Hipster.createDijkstra(p).search());
 ```
 `output: Search Result {Search time=536.2 μs, total iterations=7, solution=[A, C, E, D, F]}`
 
-This is not the only way to model a problem in Hipster. Hipster provides different degrees of abstraction so you can implement your problem at different levels. For example, some problems can be described easily using actions and states whereas in other problems actions are implicit and you just want to implement a function that goes directly from state to other states without worrying about actions. **You can read more about modeling problems [here](https://github.com/pablormier/hipster/wiki/Components-for-building-a-problem-(basic)).**
+This is not the only way to model a problem in Hipster. Hipster provides different degrees of abstraction so you can implement your problem at different levels. For example, some problems can be described easily using actions and states whereas in other problems actions are implicit and you just want to implement a function that goes directly from state to other states without worrying about actions. **You can read more about modeling problems [here](Components-for-building-a-problem-(basic)).**
