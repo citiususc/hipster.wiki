@@ -1,3 +1,5 @@
+[DEPRECATED; TO BE UPDATED FOR THE NEW 1.0.0 API]
+
 Generally, there are different ways of modeling and solve problems automatically. One common way of solving problems consists in dividing the whole problem in a **discrete state space** where a solution can be represented as a sequence of **actions** that leads from a **initial state** of our problem to the **goal state** which represents the solution of our problem. For example, imagine a Sudoku and pay attention in the way in which we use to think and solve it. We start with a board with some numbers and empty tiles. This is our initial state of the sudoku problem. Each time we put a new valid number that satisfy the rules of the game, we move from the current state to a new valid state which is closer to the solution. For each state, we evaluate the possibilities we have and then we select and place a number in a tile, that is, we perform an action in the current state of the game that leads to a new state, a new configuration of the sudoku. We keep placing numbers until we reach the goal state, that is, a completely filled board.
 
 ![States for the Sudoku problem](images/sudoku.png)
