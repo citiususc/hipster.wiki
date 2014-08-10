@@ -15,10 +15,13 @@
    width="691.03003"
    height="286.76376"
    xml:space="preserve"
-   sodipodi:docname="multiobjective-graph.svg"><metadata
+   sodipodi:docname="multiobjective-graph.svg"
+   inkscape:export-filename="/home/maxwell/Dropbox/Proyectos-personales/hipster-wiki/hipster.wiki/images/multiobjective-graph.png"
+   inkscape:export-xdpi="90"
+   inkscape:export-ydpi="90"><metadata
      id="metadata8"><rdf:RDF><cc:Work
          rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
-           rdf:resource="http://purl.org/dc/dcmitype/StillImage" /><dc:title /></cc:Work></rdf:RDF></metadata><defs
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" /><dc:title></dc:title></cc:Work></rdf:RDF></metadata><defs
      id="defs6" /><sodipodi:namedview
      pagecolor="#ffffff"
      bordercolor="#666666"
@@ -32,9 +35,9 @@
      inkscape:window-height="714"
      id="namedview4"
      showgrid="false"
-     inkscape:zoom="1"
-     inkscape:cx="496.60399"
-     inkscape:cy="101.23317"
+     inkscape:zoom="2"
+     inkscape:cx="447.75694"
+     inkscape:cy="112.21383"
      inkscape:window-x="-2"
      inkscape:window-y="-3"
      inkscape:window-maximized="1"
@@ -120,8 +123,8 @@
    inkscape:connector-curvature="0" /><path
    inkscape:connector-curvature="0"
    id="path3042"
-   style="fill:none;stroke:#000000;stroke-width:1.31868136;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
-   d="m 296.46703,57.291208 0,-27.988656" /><path
+   style="fill:none;stroke:#000000;stroke-width:1.31868132;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
+   d="m 296.46703,61.373087 0,-32.070535" /><path
    d="m 307,72 c 0,5.52 -4.48,10 -10,10 -5.52,0 -10,-4.48 -10,-10 0,-5.52 4.48,-10 10,-10 5.52,0 10,4.48 10,10"
    style="fill:#b2e0ff;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;stroke-dasharray:none"
    id="path56"
@@ -300,10 +303,6 @@
      y="-47.255413">4, 8</tspan></text>
 
 <path
-   inkscape:connector-curvature="0"
-   id="path3812"
-   style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
-   d="m 296.4066,61.593406 3,-6 -6,0 3,6 z" /><path
    d="m 296.4066,28.340655 -3,6 6,0 -3,-6 z"
    style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
    id="path3814"
