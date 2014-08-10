@@ -24,6 +24,19 @@ Hipster.SearchProblem p =
             .useGenericCostFunction(costFunction, binaryOperation)
             .build();
 ```
+There are four functions that we need to define to configure our search problem:
+
+Action Function: The action function returns the applicable actions of a given state. In this case, the actions are the outgoing edges of a given vertex. For example, for `v1` there are three actions (edges) that lead to vertices `v2`, `v3` and `v4`. 
+
+```java
+ActionFunction actionFunction = new ActionFunction<Edge, Vertex>() {
+                    @Override
+                    public Iterable<Edge> actionsFor(Vertex state) {
+                        return state.getEdges(Direction.OUT);
+                    }
+                }
+```
+
 
 
 
