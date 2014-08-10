@@ -26,18 +26,29 @@ Hipster.SearchProblem p =
 ```
 There are four functions that we need to define to configure our search problem:
 
-**Action Function**: The action function returns the applicable actions of a given state. In this case, the actions are the outgoing edges of a given vertex, and the states of our problem are the vertices of the graph. For example, for `v1` there are three actions (edges) that lead to vertices `v2`, `v3` and `v4`. In order to implement the function, we have to implement the interface `ActionFunction` which has a method `actionsFor` that computes the possible actions for a concrete state of the search:
+**Action Function**: the action function returns the applicable actions of a given state. In this case, the actions are the outgoing edges of a given vertex, and the states of our problem are the vertices of the graph. For example, for `v1` there are three actions (edges) that lead to vertices `v2`, `v3` and `v4`. In order to implement the function, we have to implement the interface `ActionFunction` which has a method `actionsFor` that computes the possible actions for a concrete state of the search:
 
 ```java
-ActionFunction <Edge,Vertex> actionFunction =
+ActionFunction<Edge,Vertex> actionFunction =
                 new ActionFunction<Edge, Vertex>() {
                     @Override
                     public Iterable<Edge> actionsFor(Vertex state) {
+                        // Return the outgoing edges of the given state (vertex)
                         return state.getEdges(Direction.OUT);
                     }
                 };
 ```
+**Transition Function**: this function computes the result of applying an action to a state to obtain a new successor state. The transition function, together with the action function, define how the graph is traversed. In this case, the transition function does not need to compute anything; it just returns the destination vertex of the edge, that is, given an action (edge x->y) and a state (x) returns (y). Here is the implementation:
 
+```java
+ActionStateTransitionFunction<Edge, Vertex> transitionFunction = 
+                new ActionStateTransitionFunction<Edge, Vertex>() {
+                    @Override
+                    public Vertex apply(Edge action, Vertex state) {
+                        return action.getVertex(Direction.IN);
+                    }
+                };
+```
 
 
 
