@@ -1,1 +1,3 @@
-# Multiobjective search
+This example explains how to perform a general [multiobjective search](http://en.wikipedia.org/wiki/Multi-objective_optimization) with Hipster over a property graph using Blueprints. In a multiobjective problem, instead of optimizing just a single objective function, there are many objective functions that can conflict each other. The goal then is to find all possible solutions that are nondominated, i.e., there is no other feasible solution better than the current one in some objective function without worsening some of the other objective functions.
+
+![Graph with two weights](images/multiobjective-graph.png)
