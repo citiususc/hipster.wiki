@@ -171,6 +171,8 @@ Total number of iterations: 8
 ```
 As you can see, there are two optimal nondominated paths in the graph, one with a total cost of `(6,4)` and the other one with a cost of `(9,2)`.
 
+This example is included in the `hipster-examples` module. [Check it out](https://github.com/citiususc/hipster/blob/development/hipster-examples/src/main/java/es/usc/citius/hipster/examples/BlueprintsGraphMultiobjectiveSearch.java).
+
 
 
 
