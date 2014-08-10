@@ -133,7 +133,43 @@ With these three elements, we can finally build our `BinaryOperation`:
 BinaryOperation<Cost> bf = new BinaryOperation<Cost>(f, identity, max);
 ```
 
+That's all. We can now complete the definition of our search problem and solve it using the `MultiobjectiveLS` algorithm:
 
+```java
+Hipster.SearchProblem p =
+          ProblemBuilder.create()
+            .initialState(g.getVertex("v1"))
+            .defineProblemWithExplicitActions()
+            .useActionFunction(actionFunction)
+            .useTransitionFunction(transitionFunction)
+            .useGenericCostFunction(costFunction, binaryOperation)
+            .build();
+
+System.out.println(Hipster.createMultiobjectiveLS(p).search(g.getVertex("v6")));
+```
+And here is the output:
+
+```
+Total solutions: 2
+Total time: 32,47 ms
+Total number of iterations: 8
++ Solution 1: 
+ - States: 
+	[v[v1], v[v4], v[v5], v[v6]]
+ - Actions: 
+	[e[e3][v1-(2, 1)->v4], e[e7][v4-(3, 2)->v5], e[e9][v5-(1, 1)->v6]]
+ - Search information: 
+	WeightedNode{state=v[v6], cost=Cost{c1=6.0, c2=4.0}, estimation=Cost{c1=0.0, c2=0.0}, score=Cost{c1=6.0, c2=4.0}}
++ Solution 2: 
+ - States: 
+	[v[v1], v[v2], v[v6]]
+ - Actions: 
+	[e[e1][v1-(7, 1)->v2], e[e5][v2-(2, 1)->v6]]
+ - Search information: 
+	WeightedNode{state=v[v6], cost=Cost{c1=9.0, c2=2.0}, estimation=Cost{c1=0.0, c2=0.0}, score=Cost{c1=9.0, c2=2.0}}
+
+```
+As you can see, there are two optimal nondominated paths in the graph, one with a total cost of `(6,4)` and the other one with a cost of `(9,2)`.
 
 
 
