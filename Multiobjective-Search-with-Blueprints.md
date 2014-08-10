@@ -6,13 +6,24 @@ Let's take an example using the weighted graph represented above. Note that each
 
 ### Components of the problem
 
-First, we need to prepare the graph of the example. Since we've generated and uploaded the graph, this step is very easy:
+First, we need to prepare the graph of the example. We've generated and uploaded the graph for this example to GitHub Gist, so we only need a few lines to import it with Blueprints:
 
 ```java
 Graph g = new TinkerGraph();
 GraphMLReader.inputGraph(g, new URL("https://gist.githubusercontent.com/pablormier/5d52543b4dcae297ab14/raw/multiobjective-graph.graphml").openStream());
 ```
+Now we need to prepare the components of our search problem. The problem can be prepared using the [ProblemBuilder](https://github.com/citiususc/hipster/blob/development/hipster-core/src/main/java/es/usc/citius/hipster/model/problem/ProblemBuilder.java) class that allows us to define step-by-step all the components we need. The general structure of this problem can be defined using the following code:
 
+```java
+Hipster.SearchProblem p =
+          ProblemBuilder.create()
+            .initialState(g.getVertex("v1"))
+            .defineProblemWithExplicitActions()
+            .useActionFunction(actionFunction)
+            .useTransitionFunction(transitionFunction)
+            .useGenericCostFunction(costFunction, binaryOperation)
+            .build();
+```
 
 
 
