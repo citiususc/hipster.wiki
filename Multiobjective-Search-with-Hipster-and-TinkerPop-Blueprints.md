@@ -109,7 +109,30 @@ So far so good. Now we can define costs, but we still need the components to eva
 ```
 The cost function takes a transition (action->state) and evaluates and returns the cost of the transition. The good thing is that the graph we've loaded at the beginning of the tutorial has two properties for each edge, namely `c1` and `c2`, with the values of each part of the cost. Thus, we only need to build a `Cost` instance by parsing these properties and return the cost.
 
-Finally, we have to define how can we work with our custom costs. From one side, we need to define how can we add two costs, so `(1,3)+(2,3)=(3,6)`. But we also define the identity element for the operation, which in this case is `(0,0)`.
+Finally, we have to define how can we work with our custom costs. From one side, we need to define how can we add two costs, so `(1,3)+(2,3)=(3,6)`. But we also define the identity element for the operation, which in this case is `(0,0)`, and the maximum value of our costs, which is `(Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY)`.
+
+The binary function `f` computes the aggregation of the costs:
+```java
+BinaryFunction<Cost> f = new BinaryFunction<Cost>() {
+    @Override
+    public Cost apply(Cost a, Cost b) {
+        return new Cost(a.c1 + b.c1, a.c2 + b.c2);
+    }
+};
+```
+The identity element:
+```java
+Cost identity = new Cost(0d, 0d);
+```
+And the maximum value:
+```java
+Cost max = new Cost(Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY);
+```
+With these three elements, we can finally build our `BinaryOperation`:
+```java
+BinaryOperation<Cost> bf = new BinaryOperation<Cost>(f, identity, max);
+```
+
 
 
 
