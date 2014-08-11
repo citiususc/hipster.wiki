@@ -130,7 +130,7 @@ And the maximum value:
 ```java
 Cost max = new Cost(Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY);
 ```
-With these three elements, we can finally build our `BinaryOperation`:
+With these three elements, we can finally build our **BinaryOperation**:
 ```java
 BinaryOperation<Cost> bf = new BinaryOperation<Cost>(f, identity, max);
 ```
