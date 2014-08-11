@@ -17,7 +17,7 @@ Now we need to prepare the components of our search problem. The problem can be 
 ```java
 Hipster.SearchProblem p =
           ProblemBuilder.create()
-            .initialState(g.getVertex("v1"))
+            .initialState(initialState)
             .defineProblemWithExplicitActions()
             .useActionFunction(actionFunction)
             .useTransitionFunction(transitionFunction)
