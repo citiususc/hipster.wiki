@@ -179,8 +179,9 @@ However, multiobjective search problems are in general hard to solve and there c
 
 This example is included in the `hipster-examples` module. [Check it out](https://github.com/citiususc/hipster/blob/development/hipster-examples/src/main/java/es/usc/citius/hipster/examples/BlueprintsGraphMultiobjectiveSearch.java).
 
-[1] Ehrgott, Matthias. **Multicriteria optimization**. Vol. 2. Berlin: Springer, 2005.
-[2] Martins, Ernesto de Queros Vieira, and J. L. E. Santos. "The labelling algorithm for the multiobjective shortest path problem". **Departamento de Matematica, Universidade de Coimbra, Portugal, Tech. Rep. TR-99/005** (1999).
+[1] Ehrgott, Matthias. *Multicriteria optimization*. Vol. 2. Berlin: Springer, 2005.
+
+[2] Martins, Ernesto de Queros Vieira, and J. L. E. Santos. "The labelling algorithm for the multiobjective shortest path problem". *Departamento de Matematica, Universidade de Coimbra, Portugal, Tech. Rep. TR-99/005* (1999).
 
 
 
