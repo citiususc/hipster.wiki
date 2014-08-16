@@ -135,7 +135,7 @@ With these three elements, we can finally build our **BinaryOperation**:
 BinaryOperation<Cost> bf = new BinaryOperation<Cost>(f, identity, max);
 ```
 
-That's all. We can now complete the definition of our search problem and solve it using an implementation of a multiobjective shortest path label setting algorithm [2][3] (`MultiobjectiveLS` algorithm):
+That's all. We can now complete the definition of our search problem and solve it using an implementation of a multiobjective shortest path label setting algorithm (`MultiobjectiveLS` algorithm) [2] [3] :
 
 ```java
 Hipster.SearchProblem p =
