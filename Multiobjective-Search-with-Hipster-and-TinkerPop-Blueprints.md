@@ -135,7 +135,7 @@ With these three elements, we can finally build our **BinaryOperation**:
 BinaryOperation<Cost> bf = new BinaryOperation<Cost>(f, identity, max);
 ```
 
-That's all. We can now complete the definition of our search problem and solve it using an implementation of a multiobjective shortest path label setting algorithm [2] (`MultiobjectiveLS` algorithm):
+That's all. We can now complete the definition of our search problem and solve it using an implementation of a multiobjective shortest path label setting algorithm [2][3] (`MultiobjectiveLS` algorithm):
 
 ```java
 Hipster.SearchProblem p =
@@ -180,7 +180,8 @@ However, multiobjective search problems are in general hard to solve and there c
 This example is included in the `hipster-examples` module. [Check it out](https://github.com/citiususc/hipster/blob/development/hipster-examples/src/main/java/es/usc/citius/hipster/examples/BlueprintsGraphMultiobjectiveSearch.java).
 
 1. Ehrgott, Matthias. *Multicriteria optimization*. Vol. 2. Berlin: Springer, 2005.
-2. Martins, Ernesto de Queros Vieira, and J. L. E. Santos. "The labelling algorithm for the multiobjective shortest path problem". *Departamento de Matematica, Universidade de Coimbra, Portugal, Tech. Rep. TR-99/005* (1999).
+2. Martins, Ernesto Queiros Vieira. "On a multicriteria shortest path problem." *European Journal of Operational Research* 16.2 (1984): 236-245.
+3. Martins, Ernesto de Queros Vieira, and J. L. E. Santos. "The labelling algorithm for the multiobjective shortest path problem". *Departamento de Matematica, Universidade de Coimbra, Portugal, Tech. Rep. TR-99/005* (1999).
 
 
 
