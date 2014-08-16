@@ -1,4 +1,4 @@
-This advanced example explains how to perform a general [multiobjective search](http://en.wikipedia.org/wiki/Multi-objective_optimization) with Hipster over a property graph using the [TinkerPop Blueprints API](https://github.com/tinkerpop/blueprints). In a multiobjective problem, instead of optimizing just a single objective function, there are many objective functions that can conflict each other. The goal then is to find all possible solutions that are nondominated, i.e., there is no other feasible solution better than the current one in some objective function without worsening some of the other objective functions.
+This advanced example explains how to perform a general [multiobjective search](http://en.wikipedia.org/wiki/Multi-objective_optimization) with Hipster over a property graph using the [TinkerPop Blueprints API](https://github.com/tinkerpop/blueprints). In a multiobjective problem, instead of optimizing just a single objective function, there are many objective functions that can conflict each other. The goal then is to find all possible solutions that are nondominated, i.e., there is no other feasible solution better than the current one in some objective function without worsening some of the other objective functions [1].
 
 ![Graph with two weights](images/multiobjective-graph.png)
 
@@ -135,7 +135,7 @@ With these three elements, we can finally build our **BinaryOperation**:
 BinaryOperation<Cost> bf = new BinaryOperation<Cost>(f, identity, max);
 ```
 
-That's all. We can now complete the definition of our search problem and solve it using the `MultiobjectiveLS` algorithm:
+That's all. We can now complete the definition of our search problem and solve it using an implementation of a multiobjective shortest path label setting algorithm [2] (`MultiobjectiveLS` algorithm):
 
 ```java
 Hipster.SearchProblem p =
@@ -173,8 +173,14 @@ Total number of iterations: 8
 ```
 As you can see, there are two optimal nondominated paths in the graph, one with a total cost of `(6,4)` and the other one with a cost of `(9,2)`.
 
+### Conclusions
+This tutorial shows an example of how to search optimal multiobjective shortest paths in a graph using Hipster with the TinkerPop Blueprints API. The good thing about using Blueprints is that this example can be also used with any kind of graph databases that supports the Blueprints API, such as Titan DB or Neo4j. 
+However, multiobjective search problems are in general hard to solve and there can exist an exponential number of nondominated paths even in small-sized graphs. Thus, in many cases, faster sub-optimal local search strategies are generally a better approach to solve these kind of problems.
+
 This example is included in the `hipster-examples` module. [Check it out](https://github.com/citiususc/hipster/blob/development/hipster-examples/src/main/java/es/usc/citius/hipster/examples/BlueprintsGraphMultiobjectiveSearch.java).
 
+[1] Ehrgott, Matthias. **Multicriteria optimization**. Vol. 2. Berlin: Springer, 2005.
+[2] Martins, Ernesto de Queros Vieira, and J. L. E. Santos. "The labelling algorithm for the multiobjective shortest path problem". **Departamento de Matematica, Universidade de Coimbra, Portugal, Tech. Rep. TR-99/005** (1999).
 
 
 
