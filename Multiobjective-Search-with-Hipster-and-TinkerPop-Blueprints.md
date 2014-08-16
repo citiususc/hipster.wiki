@@ -174,7 +174,7 @@ Total number of iterations: 8
 As you can see, there are two optimal nondominated paths in the graph, one with a total cost of `(6,4)` and the other one with a cost of `(9,2)`.
 
 ### Conclusions
-This tutorial shows an example of how to search optimal multiobjective shortest paths in a graph using Hipster with the TinkerPop Blueprints API. The good thing about using Blueprints is that this example can be also used with any kind of graph databases that supports the Blueprints API, such as Titan DB or Neo4j. 
+This tutorial shows an example of how to search optimal multiobjective shortest paths in a graph using Hipster with the TinkerPop Blueprints API. The good thing about using Blueprints is that this example can be also used with any kind of graph databases that supports the Blueprints API, such as [Titan DB](https://github.com/thinkaurelius/titan/wiki/Blueprints-Interface) or [Neo4j](https://github.com/tinkerpop/blueprints/wiki/Neo4j-Implementation). 
 However, multiobjective search problems are in general hard to solve and there can exist an exponential number of nondominated paths even in small-sized graphs. Thus, in many cases, faster sub-optimal local search strategies are generally a better approach to solve these kind of problems.
 
 This example is included in the `hipster-examples` module. [Check it out](https://github.com/citiususc/hipster/blob/development/hipster-examples/src/main/java/es/usc/citius/hipster/examples/BlueprintsGraphMultiobjectiveSearch.java).
