@@ -4,6 +4,6 @@ This is a non-exhausitive list of different open-source projects using Hipster4j
 1. [D-Pader](https://github.com/gahrae/dpader): An A* Search solution to D-Pad navigation problem using Hipster4j 
 1. [HidatoHippy](https://github.com/gahrae/HidatoHippy): An A* Search solution to Hidato problems using Hipster4j 
 1. [ComposIT](https://github.com/citiususc/composit): A Semantic Web Service Composition Engine.
-1. [Hipster-Maze-Visualizer](https://github.com/angelpinheiro/hipster-maze-visualizer): A web-based, D3 & Websocket powered maze visualizer for Hipster!
+1. [Hipster-Maze-Visualizer](https://github.com/angelpinheiro/hipster-maze-visualizer): A web-based, D3 & Websocket powered maze visualizer using Hipster4j
 1. [](https://github.com/)
 1. [**_Click here to add your project!_**](Projects-using-Hipster4j/_edit)
