@@ -1,4 +1,4 @@
-This is a non-exhausitive list of different open-source projects using Hipster4j:
+This is a non-exhausitive list of different open-source projects using Hipster4j (please feel free to add your own project!):
 
 1. [HipsterPlatform](https://github.com/miguellopezbecona/hipsterPlatform): Visualization of search algorithms on graphs with Hipster4j (by Miguel L. Becoña)  (online web tool http://hipster-platform.herokuapp.com/)
 1. [D-Pader](https://github.com/gahrae/dpader): An A* Search solution to D-Pad navigation problem using Hipster4j 
