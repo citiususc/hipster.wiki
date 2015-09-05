@@ -1,6 +1,6 @@
 <br/>
 
-![Hipster](https://github.com/pablormier/hipster/raw/development/src/main/doclava/custom/assets/hipster-template/assets/images/header-logo.png)
+![Hipster](https://raw.githubusercontent.com/citiususc/hipster/082bad7f08ba998678420bab06b4865fbc1e557f/src/main/doclava/custom/assets/hipster-template/assets/images/header-logo.png)
 
 Welcome to the Hipster4j wiki!.
 
